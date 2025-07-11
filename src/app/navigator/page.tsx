@@ -95,7 +95,7 @@ const initialComparisonData: CompareToolsOutput = {
 // --- End Pre-calculated Initial State ---
 
 
-export default function NavigatorPage({ params, searchParams }: { params: any, searchParams: any }) {
+export default function NavigatorPage() {
   const { isMobile, toggleSidebar, state } = useSidebar();
   const [filters, setFilters] = useState<FilterCriteria | null>(initialFilterValues);
   const [recommendations, setRecommendations] = useState<ToolRecommendationItem[]>(defaultRecommendations);
@@ -115,7 +115,7 @@ export default function NavigatorPage({ params, searchParams }: { params: any, s
 
   const [year, setYear] = useState<number | null>(null);
   const mainContentRef = useRef<HTMLDivElement>(null);
-  const comparisonTableRef = useRef<HTMLDivElement>(null);
+  const recommendationsRef = useRef<HTMLDivElement>(null);
   const [scrollAfterLoad, setScrollAfterLoad] = useState(false);
 
   useEffect(() => {
@@ -123,10 +123,10 @@ export default function NavigatorPage({ params, searchParams }: { params: any, s
   }, []);
 
   useEffect(() => {
-    if (scrollAfterLoad && loadingState === 'finished' && comparisonTableRef.current && mainContentRef.current) {
+    if (scrollAfterLoad && loadingState === 'finished' && recommendationsRef.current && mainContentRef.current) {
         const scrollTimer = setTimeout(() => {
-            if (comparisonTableRef.current && mainContentRef.current) {
-                const topPosition = comparisonTableRef.current.offsetTop;
+            if (recommendationsRef.current && mainContentRef.current) {
+                const topPosition = recommendationsRef.current.offsetTop;
                 mainContentRef.current.scrollTo({
                     top: topPosition - 20, // 20px padding from the top
                     behavior: 'smooth'
@@ -149,8 +149,10 @@ export default function NavigatorPage({ params, searchParams }: { params: any, s
 
 
   const handleFilterSubmit = async (data: FilterCriteria) => {
-    toggleSidebar();
-    mainContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    setScrollAfterLoad(true);
+    if(isMobile) {
+      toggleSidebar();
+    }
     setLoadingState('loading');
     setError(null);
     setRecommendations([]); 
@@ -206,7 +208,7 @@ export default function NavigatorPage({ params, searchParams }: { params: any, s
   };
   
   const handleComparisonToolChange = async (indexToChange: number, newToolValue: string) => {
-    setScrollAfterLoad(true); // Set the flag to trigger scroll in useEffect
+    mainContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     setLoadingState('loading'); // Use global loader
 
     const newToolLabel = automationToolOptions.find(opt => opt.value === newToolValue)?.label || newToolValue;
@@ -311,15 +313,17 @@ export default function NavigatorPage({ params, searchParams }: { params: any, s
               isLoading ? "opacity-0" : "opacity-100 delay-300"
             )}>
               
-              <RecommendationsDisplay
-                recommendations={recommendations}
-                toolAnalyses={toolAnalyses}
-                onGetAnalysis={handleGetAnalysis}
-                isLoadingRecommendations={false}
-                isLoadingAnalysis={isLoadingAnalysis}
-                error={error}
-                hasInteracted={hasInteracted}
-              />
+              <div ref={recommendationsRef}>
+                <RecommendationsDisplay
+                  recommendations={recommendations}
+                  toolAnalyses={toolAnalyses}
+                  onGetAnalysis={handleGetAnalysis}
+                  isLoadingRecommendations={false}
+                  isLoadingAnalysis={isLoadingAnalysis}
+                  error={error}
+                  hasInteracted={hasInteracted}
+                />
+              </div>
 
               {!isLoading && (
                 <>
@@ -331,7 +335,7 @@ export default function NavigatorPage({ params, searchParams }: { params: any, s
                     </div>
                   )}
                   {!comparisonError && (
-                    <div ref={comparisonTableRef}>
+                    <div>
                       <ToolComparisonTable 
                         data={comparisonData} 
                         toolNames={comparedToolNames}
