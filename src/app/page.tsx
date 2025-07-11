@@ -22,16 +22,10 @@ const LandingHeader = () => (
 );
 
 const LandingFooter = () => {
-  const [year, setYear] = useState<number | null>(null);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
   return (
     <footer className="py-6 px-4 md:px-8 border-t border-border">
       <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground">
-        <p className="mb-2 sm:mb-0 text-center sm:text-left">Copyright © {year} TAO Digital Solutions Inc. All rights reserved.</p>
+        <p className="mb-2 sm:mb-0 text-center sm:text-left">Copyright © 2024 TAO Digital Solutions Inc. All rights reserved.</p>
         <div className="flex items-center gap-x-3 sm:gap-x-4">
           <Link href="https://www.taodigitalsolutions.com/privacy" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
             Privacy Policy
