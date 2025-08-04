@@ -39,10 +39,10 @@ const prompt = ai.definePrompt({
 
   Follow these steps for your calculation and explanation:
   1.  **Calculate Base Estimate**: Use the following multipliers for test case complexities to get a base person-day estimate. Show this calculation.
-      - Low: 0.06 days/case
-      - Medium: 0.12 days/case
-      - High: 0.2 days/case
-      - Highly Complex: 0.3 days/case
+      - Low: 0.56 days/case
+      - Medium: 1.12 days/case
+      - High: 1.87 days/case
+      - Highly Complex: 2.71 days/case
   2.  **Apply Tool-Specific Adjustments**:
       - If "Functionize" is the tool, apply a 15% reduction to the base estimate for its AI efficiency. State this adjustment clearly.
       - If "ZeTA Automation" is the tool, apply a 10% reduction for its template-driven approach. State this adjustment.
