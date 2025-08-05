@@ -36,6 +36,29 @@ export async function recommendToolsAction(filters: RecommendToolsInput): Promis
     };
   }
 
+  // Hardcode specific results for Mobile App testing
+  if (filters.applicationUnderTest.toLowerCase().includes('mobile')) {
+    return {
+      recommendations: [
+        {
+          toolName: 'Appium',
+          score: 94,
+          justification: 'The open-source standard for native and hybrid mobile app automation across iOS and Android.',
+        },
+        {
+          toolName: 'TestComplete',
+          score: 91,
+          justification: 'Provides robust object recognition and script or keyword-driven testing for mobile applications.',
+        },
+        {
+          toolName: 'Ranorex Studio',
+          score: 89,
+          justification: 'Offers reliable UI test automation for mobile apps with a strong object repository and codeless/code options.',
+        },
+      ],
+    };
+  }
+
   // Hardcode specific results for Web or UI testing
   if (filters.applicationUnderTest.toLowerCase().includes('web') || filters.testType.toLowerCase().includes('ui')) {
     return {
