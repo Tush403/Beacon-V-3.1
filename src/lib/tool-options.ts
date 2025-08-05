@@ -9,7 +9,7 @@ export const automationToolOptions = [
   { value: "detox", label: "Detox (Mobile E2E for React Native)" },
   { value: "eggplant", label: "Eggplant (by Keysight)" },
   { value: "espresso", label: "Espresso (Android UI Testing)" },
-  { value: "functionize", label: "Functionize (AI)" },
+  { value: "functionize", label: "Functionize" },
   { value: "gatling", label: "Gatling (Performance)" },
   { value: "gauge", label: "Gauge (by ThoughtWorks)" },
   { value: "ghost_inspector", label: "Ghost Inspector (Codeless, UI Monitoring)" },
