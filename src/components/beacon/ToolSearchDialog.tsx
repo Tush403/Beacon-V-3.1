@@ -112,7 +112,7 @@ export function ToolSearchDialog({ isOpen, onOpenChange }: ToolSearchDialogProps
                       disabled={isLoading}
                       aria-label="Tool name for search"
                     />
-                    <Button onClick={handleSearch} disabled={isLoading || !searchTerm.trim()} className="bg-primary hover:bg-primary/90 text-primary-foreground px-3">
+                    <Button onClick={handleSearch} disabled={isLoading || !searchTerm.trim()} className="bg-gradient-from hover:bg-gradient-from/90 text-primary-foreground px-3">
                       {isLoading ? <Loader2 className="h-4 w-4 animate-spin"/> : <SearchIcon className="h-4 w-4" />}
                       <span className="sr-only">Search</span>
                     </Button>
