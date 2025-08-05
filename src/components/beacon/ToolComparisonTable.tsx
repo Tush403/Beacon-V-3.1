@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -118,6 +119,10 @@ export function ToolComparisonTable({ data, toolNames, allTools, onToolChange, i
   const getToolValueByName = (label: string) => {
     return allTools.find(tool => tool.label === label)?.value || label;
   };
+  
+  const getToolLabelByValue = (value: string) => {
+    return allTools.find(tool => tool.value === value)?.label || value;
+  };
 
   return (
     <Card 
@@ -163,6 +168,13 @@ export function ToolComparisonTable({ data, toolNames, allTools, onToolChange, i
               <TableRow>
                 <TableHead className="w-[220px] p-3 font-semibold text-primary border-r">Parameters</TableHead>
                 {uniqueToolNames.map((toolName, index) => {
+                   const otherSelectedToolValues = uniqueToolNames
+                    .map(name => getToolValueByName(name))
+                    .filter((_, i) => i !== index);
+
+                  const availableTools = allTools.filter(
+                    (tool) => !otherSelectedToolValues.includes(tool.value)
+                  );
                   return (
                     <TableHead key={`${toolName}-${index}`} className="p-2 align-top text-foreground font-semibold border-r last:border-r-0">
                         <Select 
@@ -173,7 +185,11 @@ export function ToolComparisonTable({ data, toolNames, allTools, onToolChange, i
                                 <SelectValue>{toolName}</SelectValue>
                             </SelectTrigger>
                             <SelectContent>
-                                {allTools.map(tool => (
+                                {/* Display the currently selected tool as a disabled item so it's visible */}
+                                <SelectItem value={getToolValueByName(toolName)} disabled>
+                                    {toolName}
+                                </SelectItem>
+                                {availableTools.map(tool => (
                                     <SelectItem key={tool.value} value={tool.value}>
                                         {tool.label}
                                     </SelectItem>
