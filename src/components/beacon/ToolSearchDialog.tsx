@@ -25,6 +25,24 @@ interface ToolSearchDialogProps {
   onOpenChange: (isOpen: boolean) => void;
 }
 
+const DetailsSkeleton = () => (
+    <div className="space-y-6 pt-4 animate-pulse">
+      <Skeleton className="h-7 w-1/2" />
+      <Skeleton className="h-4 w-full" />
+      <Separator className="my-4" />
+      <div className="space-y-6">
+        {[...Array(3)].map((_, i) => (
+          <div key={i} className="space-y-2">
+              <Skeleton className="h-5 w-1/3 mb-2" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-3/4" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
 export function ToolSearchDialog({ isOpen, onOpenChange }: ToolSearchDialogProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -71,29 +89,10 @@ export function ToolSearchDialog({ isOpen, onOpenChange }: ToolSearchDialogProps
     }, 300); // Delay reset to allow fade-out animation
   };
 
-  const renderSkeleton = () => (
-    <div className="mt-6 space-y-4 pt-4 border-t animate-pulse">
-        <div className="flex items-center gap-2">
-            <Skeleton className="h-6 w-6 rounded-full" />
-            <Skeleton className="h-6 w-48" />
-        </div>
-        <Skeleton className="h-10 w-full" />
-        <Separator/>
-        <div className="space-y-3">
-          {[...Array(5)].map((_, i) => (
-            <div key={i}>
-                <Skeleton className="h-4 w-24 mb-1" />
-                <Skeleton className="h-4 w-full" />
-            </div>
-          ))}
-        </div>
-    </div>
-  );
-
   return (
     <Dialog open={isOpen} onOpenChange={handleCloseDialog}>
-      <DialogContent className="sm:max-w-lg max-h-[90vh] flex flex-col p-0">
-        <DialogHeader className="p-6 pb-4">
+      <DialogContent className="sm:max-w-2xl max-h-[90vh] flex flex-col p-0">
+        <DialogHeader className="p-6 pb-4 border-b">
           <DialogTitle className="flex items-center gap-2 text-foreground">
             <SearchIcon className="h-6 w-6 text-foreground" />
             Search Tool Information
@@ -103,23 +102,25 @@ export function ToolSearchDialog({ isOpen, onOpenChange }: ToolSearchDialogProps
           </DialogDescription>
         </DialogHeader>
         
-        <div className="flex-1 flex flex-col min-h-0 px-6 pb-4">
-          <div className="flex gap-2">
-            <Input
-              placeholder="Enter tool name (e.g., Selenium, Cypress)"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !isLoading) handleSearch(); }}
-              disabled={isLoading}
-              aria-label="Tool name for search"
-            />
-            <Button onClick={handleSearch} disabled={isLoading || !searchTerm.trim()} className="bg-primary hover:bg-primary/90 text-primary-foreground px-3">
-              {isLoading ? <Loader2 className="h-4 w-4 animate-spin"/> : <SearchIcon className="h-4 w-4" />}
-              <span className="sr-only">Search</span>
-            </Button>
-          </div>
+        <div className="px-6 pt-4">
+            <div className="flex gap-2">
+                <Input
+                  placeholder="Enter tool name (e.g., Selenium, Cypress)"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !isLoading) handleSearch(); }}
+                  disabled={isLoading}
+                  aria-label="Tool name for search"
+                />
+                <Button onClick={handleSearch} disabled={isLoading || !searchTerm.trim()} className="bg-primary hover:bg-primary/90 text-primary-foreground px-3">
+                  {isLoading ? <Loader2 className="h-4 w-4 animate-spin"/> : <SearchIcon className="h-4 w-4" />}
+                  <span className="sr-only">Search</span>
+                </Button>
+            </div>
+        </div>
+        
+        <ScrollArea className="flex-grow overflow-y-auto px-6 py-4">
           
-          <ScrollArea className="flex-1 min-h-0 pr-4 -mr-4 mt-4">
             {error && !isLoading && (
               <div className="mt-4 p-3 bg-destructive/10 border border-destructive text-destructive rounded-md flex items-center gap-2 text-sm">
                 <AlertCircle className="h-5 w-5 shrink-0" />
@@ -127,35 +128,35 @@ export function ToolSearchDialog({ isOpen, onOpenChange }: ToolSearchDialogProps
               </div>
             )}
 
-            {isLoading && renderSkeleton()}
+            {isLoading && <DetailsSkeleton />}
 
             {toolDetails && !isLoading && (
-              <div className="mt-4 space-y-4 pt-4 border-t">
-                <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
+              <div className="mt-4 space-y-4">
+                <h3 className="text-xl font-semibold text-foreground flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-accent" />
                   Analysis for: <span className="text-accent">{toolDetails.toolName}</span>
                 </h3>
                 
                 <div>
-                  <h4 className="font-medium text-primary">Overview</h4>
+                  <h4 className="font-semibold text-base text-primary mb-2">Overview</h4>
                   <p className="text-sm text-muted-foreground whitespace-pre-line">{toolDetails.overview}</p>
                 </div>
 
                 <Separator/>
 
-                <div className="space-y-4">
+                <div className="space-y-6">
                     {toolDetails.details.map(detail => (
                         <div key={detail.criterionName}>
-                            <h4 className="font-medium text-foreground text-sm">{detail.criterionName}</h4>
-                            <p className="text-sm text-muted-foreground whitespace-pre-line">{detail.value}</p>
+                            <h4 className="font-semibold text-base text-primary mb-2">{detail.criterionName}</h4>
+                            <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">{detail.value}</p>
                         </div>
                     ))}
                 </div>
               </div>
             )}
-          </ScrollArea>
-        </div>
-        <DialogFooter className="p-6 pt-4 border-t">
+        </ScrollArea>
+
+        <DialogFooter className="p-6 pt-4 border-t bg-background sticky bottom-0">
           <Button variant="outline" onClick={handleCloseDialog}>
             Close
           </Button>
