@@ -1,3 +1,4 @@
+
 // src/lib/tool-options.ts
 export const automationToolOptions = [
   { value: "accelq", label: "ACCELQ (AI, Codeless)" },
