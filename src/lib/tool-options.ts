@@ -1,4 +1,3 @@
-
 // src/lib/tool-options.ts
 export const automationToolOptions = [
   { value: "accelq", label: "ACCELQ (AI, Codeless)" },
@@ -46,4 +45,5 @@ export const automationToolOptions = [
   { value: "winappdriver", label: "WinAppDriver" },
   { value: "xcuitest", label: "XCUITest (iOS UI Testing)" },
   { value: "zeta_automation", label: "ZeTA Automation" },
+  { value: "postman", label: "Postman" },
 ];
