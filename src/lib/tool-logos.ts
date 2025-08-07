@@ -34,7 +34,7 @@ export const toolLogos: Record<string, string> = {
   'newman': '/logos/Newman.png',
   'perfecto': '/logos/Perfecto.png',
   'percy': '/logos/Percy.png',
-  'playwright': '/logos/Playwright.png',
+  'playwright': '/logos/Playwright.svg',
   'postman': '/logos/Postman.png',
   'puppeteer': '/logos/Puppeteer.png',
   'python': '/logos/Python.png',

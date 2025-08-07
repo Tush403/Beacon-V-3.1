@@ -59,6 +59,30 @@ export async function recommendToolsAction(filters: RecommendToolsInput): Promis
     };
   }
 
+    // Hardcode specific results for Desktop App testing
+  if (filters.applicationUnderTest.toLowerCase().includes('desktop')) {
+    return {
+      recommendations: [
+        {
+          toolName: 'TestComplete',
+          score: 92,
+          justification: 'Excellent for a wide range of desktop technologies with robust object recognition and scripting capabilities.',
+        },
+        {
+          toolName: 'Ranorex Studio',
+          score: 90,
+          justification: 'A powerful all-in-one tool for end-to-end testing of desktop applications with a strong object spy.',
+        },
+        {
+          toolName: 'ZeTA Automation',
+          score: 88,
+          justification: 'Provides a unified framework that includes strong capabilities for desktop application automation.',
+        },
+      ],
+    };
+  }
+
+
   // Hardcode specific results for Web or UI testing
   if (filters.applicationUnderTest.toLowerCase().includes('web') || filters.testType.toLowerCase().includes('ui')) {
     return {
