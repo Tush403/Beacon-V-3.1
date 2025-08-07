@@ -37,6 +37,7 @@ export const toolLogos: Record<string, string> = {
   'playwright': '/logos/Playwright.png',
   'postman': '/logos/Postman.png',
   'puppeteer': '/logos/Puppeteer.png',
+  'python': '/logos/Python.png',
   'ranorex studio': '/logos/Ranorex Studio.png',
   'reflect': '/logos/Reflect.png',
   'rest assured': '/logos/Rest Assured.png',

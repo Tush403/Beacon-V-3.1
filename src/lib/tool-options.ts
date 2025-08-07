@@ -26,7 +26,9 @@ export const automationToolOptions = [
   { value: "perfecto", label: "Perfecto (Mobile & Web Cloud)" },
   { value: "percy", label: "Percy (Visual Testing, AI)" },
   { value: "playwright", label: "Playwright" },
+  { value: "postman", label: "Postman" },
   { value: "puppeteer", label: "Puppeteer" },
+  { value: "python", label: "Python" },
   { value: "ranorex_studio", label: "Ranorex Studio" },
   { value: "reflect_run", label: "Reflect (Codeless, AI)" },
   { value: "restassured", label: "Rest Assured" },
@@ -45,5 +47,4 @@ export const automationToolOptions = [
   { value: "winappdriver", label: "WinAppDriver" },
   { value: "xcuitest", label: "XCUITest (iOS UI Testing)" },
   { value: "zeta_automation", label: "ZeTA Automation" },
-  { value: "postman", label: "Postman" },
 ];
