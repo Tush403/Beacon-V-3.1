@@ -13,7 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Rocket, Sparkles, Wrench, Calculator, PackageCheck, TrendingUp, BrainCircuit } from 'lucide-react';
+import { Rocket, Sparkles, Wrench, Calculator, PackageCheck, TrendingUp, BrainCircuit, Waves, Star } from 'lucide-react';
 
 interface ReleaseNotesDialogProps {
   isOpen: boolean;
@@ -28,10 +28,10 @@ export function ReleaseNotesDialog({ isOpen, onOpenChange, onAcknowledge }: Rele
         <DialogHeader className="p-6 pb-4 border-b">
           <DialogTitle className="flex items-center text-2xl">
             <PackageCheck className="h-7 w-7 mr-3 text-primary" />
-            What's New in Beacon V 3.1
+            What's New in Beacon V 3.2
           </DialogTitle>
           <DialogDescription className="pt-1">
-            Discover the latest enhancements designed to provide more accurate and transparent insights.
+            Discover the latest enhancements designed to improve user experience and recommendation accuracy.
           </DialogDescription>
         </DialogHeader>
 
@@ -40,17 +40,17 @@ export function ReleaseNotesDialog({ isOpen, onOpenChange, onAcknowledge }: Rele
 
             <section>
               <h3 className="flex items-center text-lg font-semibold text-primary mb-3">
-                <Rocket className="h-5 w-5 mr-2 text-accent" />
-                Smarter, More Transparent AI
+                <Sparkles className="h-5 w-5 mr-2 text-accent" />
+                Enhanced User Experience & Visuals
               </h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start">
-                  <Calculator className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
-                  <span><span className="font-medium text-foreground">Formula-Driven Effort Estimation:</span> The AI Effort Estimator is no longer a black box. It now uses a transparent, formula-based approach for all calculations, providing realistic and predictable results. The pop-up dialog has also been improved to dynamically resize.</span>
+                  <Waves className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
+                  <span><span className="font-medium text-foreground">Seamless Smooth Scrolling:</span> Experience a fluid, modern interface with the integration of a professional smooth scrolling library, making navigation effortless and enjoyable.</span>
                 </li>
                  <li className="flex items-start">
-                  <BrainCircuit className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
-                   <span><span className="font-medium text-foreground">Consistent AI Logic:</span> We've removed all hardcoded logic for specific tools like Functionize, ensuring every estimation is consistently processed by our improved AI for trustworthy results across the board.</span>
+                  <TrendingUp className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
+                   <span><span className="font-medium text-foreground">Dynamic Animated Background:</span> We've introduced a subtle, animated gradient background that responds to your scroll, adding a touch of elegance without distracting from the main content.</span>
                 </li>
               </ul>
             </section>
@@ -59,17 +59,36 @@ export function ReleaseNotesDialog({ isOpen, onOpenChange, onAcknowledge }: Rele
             
             <section>
               <h3 className="flex items-center text-lg font-semibold text-primary mb-3">
-                <Sparkles className="h-5 w-5 mr-2 text-accent" />
-                Enhanced Analytics & UX
+                <Star className="h-5 w-5 mr-2 text-accent" />
+                Smarter Recommendations & Data
               </h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start">
-                  <TrendingUp className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
-                  <span><span className="font-medium text-foreground">Reliable ROI Projections:</span> We've significantly improved the reliability of the ROI Projection Chart. It now displays meaningful default data on load and accurately visualizes AI-generated projections.</span>
+                  <Rocket className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
+                  <span><span className="font-medium text-foreground">Accurate Desktop Tool Recommendations:</span> The AI now provides curated, highly relevant tool suggestions specifically for "Desktop Applications," ensuring you get expert advice every time.</span>
                 </li>
                 <li className="flex items-start">
                   <Wrench className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
-                  <span><span className="font-medium text-foreground">General Bug Fixes:</span> Squashed several bugs related to chart rendering and data consistency to provide a smoother user experience.</span>
+                  <span><span className="font-medium text-foreground">Consistent Tool Naming:</span> We've cleaned up our tool database to remove duplicates and standardizing names (e.g., "Functionize"), ensuring data is consistent across all charts and tables.</span>
+                </li>
+              </ul>
+            </section>
+
+             <Separator />
+
+             <section>
+              <h3 className="flex items-center text-lg font-semibold text-primary mb-3">
+                <span className="font-mono text-xs mr-2 p-1 bg-muted rounded">v3.1</span>
+                Previous Updates
+              </h3>
+              <ul className="space-y-3 text-sm text-muted-foreground">
+                <li className="flex items-start">
+                  <Calculator className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
+                  <span><span className="font-medium text-foreground">Formula-Driven Effort Estimation:</span> The AI Effort Estimator now uses a transparent, formula-based approach for realistic and predictable results.</span>
+                </li>
+                 <li className="flex items-start">
+                  <BrainCircuit className="h-4 w-4 mr-2.5 mt-1 shrink-0 text-primary" />
+                   <span><span className="font-medium text-foreground">Consistent AI Logic:</span> Removed all hardcoded logic for specific tools, ensuring every estimation is processed by our improved AI for trustworthy results.</span>
                 </li>
               </ul>
             </section>
@@ -78,7 +97,7 @@ export function ReleaseNotesDialog({ isOpen, onOpenChange, onAcknowledge }: Rele
         </ScrollArea>
 
         <DialogFooter className="p-6 pt-4 border-t flex flex-col items-center gap-3">
-          <p className="text-xs text-muted-foreground">Beacon V 3.1 - Powered by Firebase Studio</p>
+          <p className="text-xs text-muted-foreground">Beacon V 3.2 - Powered by Firebase Studio</p>
           <div className="flex flex-row gap-2">
             <DialogClose asChild>
               <Button variant="outline">Close</Button>
